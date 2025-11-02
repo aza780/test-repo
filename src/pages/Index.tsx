@@ -1,11 +1,29 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, TrendingUp, Shield, BarChart3, BookOpen } from 'lucide-react';
+import { ArrowRight, TrendingUp, Shield, BarChart3, BookOpen, Download, Bell } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { useAuth } from '@/contexts/AuthContext';
+import { usePWAInstall } from '@/hooks/usePWAInstall';
+import { usePushNotifications } from '@/hooks/usePushNotifications';
+import { toast } from 'sonner';
 
 const Index = () => {
   const { user } = useAuth();
+  const { isInstallable, isInstalled, installApp } = usePWAInstall();
+  const { isSupported: isPushSupported, permission, requestPermission } = usePushNotifications();
+
+  const handleInstall = async () => {
+    const success = await installApp();
+    if (success) {
+      toast.success('App berhasil diinstall! Cek home screen Anda.');
+    } else if (!isInstallable) {
+      toast.info('Untuk install: iPhone → Share → Add to Home Screen | Android → Menu → Install app');
+    }
+  };
+
+  const handleEnableNotifications = async () => {
+    await requestPermission();
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -131,19 +149,43 @@ const Index = () => {
                   </li>
                 </ul>
                 <div className="space-y-3">
-                  <Button 
-                    size="lg" 
-                    className="bg-gradient-gold text-black hover:shadow-gold-lg font-semibold w-full md:w-auto"
-                    onClick={() => {
-                      if ('serviceWorker' in navigator) {
-                        window.alert('Untuk menginstall:\n\n📱 iPhone: Tap tombol Share, lalu "Add to Home Screen"\n\n🤖 Android: Tap menu browser (⋮), lalu "Install app" atau "Add to Home screen"');
-                      }
-                    }}
-                  >
-                    Install Aplikasi
-                  </Button>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {isInstalled ? (
+                      <Button 
+                        size="lg" 
+                        variant="outline" 
+                        disabled 
+                        className="w-full md:w-auto"
+                      >
+                        ✓ Aplikasi Terinstall
+                      </Button>
+                    ) : (
+                      <Button 
+                        size="lg" 
+                        className="bg-gradient-gold text-black hover:shadow-gold-lg font-semibold w-full md:w-auto"
+                        onClick={handleInstall}
+                      >
+                        <Download className="mr-2 w-5 h-5" />
+                        {isInstallable ? 'Install Sekarang' : 'Panduan Install'}
+                      </Button>
+                    )}
+                    
+                    {isPushSupported && permission !== 'granted' && !isInstalled && (
+                      <Button 
+                        size="lg" 
+                        variant="outline"
+                        className="border-gold text-gold hover:bg-gold hover:text-black w-full md:w-auto"
+                        onClick={handleEnableNotifications}
+                      >
+                        <Bell className="mr-2 w-5 h-5" />
+                        Aktifkan Notifikasi
+                      </Button>
+                    )}
+                  </div>
                   <p className="text-xs text-muted-foreground text-center md:text-left">
-                    Gratis • Tidak perlu App Store atau Play Store
+                    {isInstalled 
+                      ? '✨ Buka dari home screen untuk pengalaman terbaik'
+                      : 'Gratis • Tidak perlu App Store atau Play Store'}
                   </p>
                 </div>
               </div>
