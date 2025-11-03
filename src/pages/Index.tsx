@@ -40,15 +40,15 @@ const Index = () => {
         <div className="container mx-auto relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-              <span className="text-foreground">Elevate Your</span>
+              <span className="text-foreground">Elevatica Tingkatkan</span>
               <br />
               <span className="bg-gradient-gold bg-clip-text text-transparent">
-                Market Research
+                Analisa Market
               </span>
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto px-4">
-              A research-based platform for market analysis and investment insights. 
-              Empowering decisions through statistical precision and mathematical rigor.
+              Sebuah platform berbasis riset untuk analisis pasar dan wawasan investasi.
+              Memberdayakan pengambilan keputusan melalui ketepatan statistik, fundamental, dan ketelitian teknikal.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
               {user ? (
@@ -86,9 +86,9 @@ const Index = () => {
               <div className="w-16 h-16 bg-gradient-gold rounded-lg mx-auto mb-4 flex items-center justify-center shadow-gold">
                 <TrendingUp className="w-8 h-8 text-black" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Statistical Analysis</h3>
+              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Analisa Mendalam</h3>
               <p className="text-sm md:text-base text-muted-foreground">
-                In-depth mathematical models and statistical insights for forex market trends.
+                Analisa yang mendalam menggunakan fundamental, indikator, dan juga teknikal.
               </p>
             </div>
 
@@ -96,9 +96,9 @@ const Index = () => {
               <div className="w-16 h-16 bg-gradient-gold rounded-lg mx-auto mb-4 flex items-center justify-center shadow-gold">
                 <Shield className="w-8 h-8 text-black" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Protected Content</h3>
+              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Riset & Bantuan</h3>
               <p className="text-sm md:text-base text-muted-foreground">
-                Premium research papers accessible only to authenticated users.
+                Riset dan Komunitas hanya terbuka bagi user yang telah mendaftar.
               </p>
             </div>
 
@@ -106,9 +106,9 @@ const Index = () => {
               <div className="w-16 h-16 bg-gradient-gold rounded-lg mx-auto mb-4 flex items-center justify-center shadow-gold">
                 <BarChart3 className="w-8 h-8 text-black" />
               </div>
-              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Data-Driven Insights</h3>
+              <h3 className="text-lg md:text-xl font-bold mb-2 text-foreground">Keterbukaan Hasil</h3>
               <p className="text-sm md:text-base text-muted-foreground">
-                Comprehensive analysis with variance, standard deviation, and trend indicators.
+                Jurnal trading yang dipublikasikan berdasarkan riset market yang di keluarkan.
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ const Index = () => {
             </h2>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
               Install aplikasi Elevatica langsung ke perangkat mobile Anda. Akses riset forex kapan saja, 
-              bahkan dalam mode offline. Aplikasi akan terinstal seperti aplikasi native di home screen Anda.
+              bahkan dalam mode offline. Aplikasi akan terinstal seperti aplikasi di home screen Anda.
             </p>
           </div>
 
@@ -204,7 +204,7 @@ const Index = () => {
       <footer className="py-8 px-4 border-t border-border">
         <div className="container mx-auto text-center text-muted-foreground">
           <p className="text-sm">
-            © 2025 Elevatica. Empowering Market Research Through Statistical Insight.
+            © 2025 Elevatica. Empowering Market Research.
           </p>
         </div>
       </footer>
