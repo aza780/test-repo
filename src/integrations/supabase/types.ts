@@ -1,6 +1,6 @@
 export type Json =
   | string
-  | number
+  | string
   | boolean
   | null
   | { [key: string]: Json | undefined }
@@ -20,51 +20,51 @@ export type Database = {
           content: string
           created_at: string
           id: string
-          mean: number | null
-          median: number | null
-          mode: number | null
+          supply: string | null
+          demmand: string | null
+          rate_setup: string | null
           pair: string
           pdf_url: string | null
           position: string
           slug: string
-          stdev: number | null
+          indikator: string | null
           title: string
           updated_at: string
-          variance: number | null
+          fundamental: string | null
         }
         Insert: {
           author_id: string
           content: string
           created_at?: string
           id?: string
-          mean?: number | null
-          median?: number | null
-          mode?: number | null
+          supply?: string | null
+          demmand?: string | null
+          rate_setup?: string | null
           pair: string
           pdf_url?: string | null
           position: string
           slug: string
-          stdev?: number | null
+          indikator?: string | null
           title: string
           updated_at?: string
-          variance?: number | null
+          fundamental?: string | null
         }
         Update: {
           author_id?: string
           content?: string
           created_at?: string
           id?: string
-          mean?: number | null
-          median?: number | null
-          mode?: number | null
+          supply?: string | null
+          demmand?: string | null
+          rate_setup?: string | null
           pair?: string
           pdf_url?: string | null
           position?: string
           slug?: string
-          stdev?: number | null
+          indikator?: string | null
           title?: string
           updated_at?: string
-          variance?: number | null
+          fundamental?: string | null
         }
         Relationships: []
       }

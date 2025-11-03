@@ -15,11 +15,11 @@ interface Blog {
   content: string;
   pair: string;
   position: string;
-  mean: number | null;
-  median: number | null;
-  mode: number | null;
-  variance: number | null;
-  stdev: number | null;
+  supply: string | null;
+  demmand: string | null;
+  rate_setup: string | null;
+  fundamental: string | null;
+  indikator: string | null;
   pdf_url: string | null;
   created_at: string;
 }
@@ -130,41 +130,41 @@ const BlogDetail = () => {
           </div>
 
           {/* Statistical Analysis Card */}
-          {(blog.mean || blog.median || blog.mode || blog.variance || blog.stdev) && (
+          {(blog.supply || blog.demmand || blog.rate_setup || blog.fundamental || blog.indikator) && (
             <Card className="mb-8 bg-card border-border">
               <CardHeader>
                 <CardTitle className="text-gold">Statistical Analysis</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid md:grid-cols-2 gap-4">
-                  {blog.mean !== null && (
+                  {blog.supply !== null && (
                     <div>
-                      <p className="text-muted-foreground text-sm">Mean</p>
-                      <p className="text-2xl font-bold text-foreground">{blog.mean}</p>
+                      <p className="text-muted-foreground text-sm">supply</p>
+                      <p className="text-2xl font-bold text-foreground">{blog.supply}</p>
                     </div>
                   )}
-                  {blog.median !== null && (
+                  {blog.demmand !== null && (
                     <div>
-                      <p className="text-muted-foreground text-sm">Median</p>
-                      <p className="text-2xl font-bold text-foreground">{blog.median}</p>
+                      <p className="text-muted-foreground text-sm">demmand</p>
+                      <p className="text-2xl font-bold text-foreground">{blog.demmand}</p>
                     </div>
                   )}
-                  {blog.mode !== null && (
+                  {blog.rate_setup !== null && (
                     <div>
-                      <p className="text-muted-foreground text-sm">Mode</p>
-                      <p className="text-2xl font-bold text-foreground">{blog.mode}</p>
+                      <p className="text-muted-foreground text-sm">rate_setup</p>
+                      <p className="text-2xl font-bold text-foreground">{blog.rate_setup}</p>
                     </div>
                   )}
-                  {blog.variance !== null && (
+                  {blog.fundamental !== null && (
                     <div>
-                      <p className="text-muted-foreground text-sm">Variance</p>
-                      <p className="text-2xl font-bold text-foreground">{blog.variance}</p>
+                      <p className="text-muted-foreground text-sm">fundamental</p>
+                      <p className="text-2xl font-bold text-foreground">{blog.fundamental}</p>
                     </div>
                   )}
-                  {blog.stdev !== null && (
+                  {blog.indikator !== null && (
                     <div>
-                      <p className="text-muted-foreground text-sm">Standard Deviation</p>
-                      <p className="text-2xl font-bold text-foreground">{blog.stdev}</p>
+                      <p className="text-muted-foreground text-sm">indikator</p>
+                      <p className="text-2xl font-bold text-foreground">{blog.indikator}</p>
                     </div>
                   )}
                 </div>

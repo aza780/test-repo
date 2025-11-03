@@ -46,7 +46,7 @@ export const usePushNotifications = () => {
       
       // Placeholder VAPID public key - replace with your Firebase Cloud Messaging key
       // To get FCM key: https://console.firebase.google.com/project/_/settings/cloudmessaging/
-      const vapidPublicKey = 'YOUR_FIREBASE_VAPID_PUBLIC_KEY_HERE';
+      const vapidPublicKey = import.meta.env.VITE_FIREBASE_VAPID_PUBLIC_KEY;
       
       // For now, just show a toast that FCM needs to be configured
       toast.info('Push notifications ready! Configure Firebase Cloud Messaging to enable.', {

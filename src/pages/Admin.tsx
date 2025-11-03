@@ -21,11 +21,11 @@ interface Blog {
   content: string;
   pair: string;
   position: string;
-  mean: number | null;
-  median: number | null;
-  mode: number | null;
-  variance: number | null;
-  stdev: number | null;
+  supply: string | null;
+  demmand: string | null;
+  rate_setup: string | null;
+  fundamental: string | null;
+  indikator: string | null;
   pdf_url: string | null;
   created_at: string;
 }
@@ -40,11 +40,11 @@ const Admin = () => {
     content: '',
     pair: '',
     position: 'long',
-    mean: '',
-    median: '',
-    mode: '',
-    variance: '',
-    stdev: '',
+    supply: '',
+    demmand: '',
+    rate_setup: '',
+    fundamental: '',
+    indikator: '',
   });
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   
@@ -113,11 +113,11 @@ const Admin = () => {
         content: formData.content,
         pair: formData.pair,
         position: formData.position,
-        mean: formData.mean ? parseFloat(formData.mean) : null,
-        median: formData.median ? parseFloat(formData.median) : null,
-        mode: formData.mode ? parseFloat(formData.mode) : null,
-        variance: formData.variance ? parseFloat(formData.variance) : null,
-        stdev: formData.stdev ? parseFloat(formData.stdev) : null,
+        supply: formData.supply ? (formData.supply) : null,
+        demmand: formData.demmand ? (formData.demmand) : null,
+        rate_setup: formData.rate_setup ? (formData.rate_setup) : null,
+        fundamental: formData.fundamental ? (formData.fundamental) : null,
+        indikator: formData.indikator ? (formData.indikator) : null,
         pdf_url: pdfUrl,
         author_id: user!.id,
       };
@@ -192,11 +192,11 @@ const Admin = () => {
       content: blog.content,
       pair: blog.pair,
       position: blog.position,
-      mean: blog.mean?.toString() || '',
-      median: blog.median?.toString() || '',
-      mode: blog.mode?.toString() || '',
-      variance: blog.variance?.toString() || '',
-      stdev: blog.stdev?.toString() || '',
+      supply: blog.supply?.toString() || '',
+      demmand: blog.demmand?.toString() || '',
+      rate_setup: blog.rate_setup?.toString() || '',
+      fundamental: blog.fundamental?.toString() || '',
+      indikator: blog.indikator?.toString() || '',
     });
     setDialogOpen(true);
   };
@@ -208,11 +208,11 @@ const Admin = () => {
       content: '',
       pair: '',
       position: 'long',
-      mean: '',
-      median: '',
-      mode: '',
-      variance: '',
-      stdev: '',
+      supply: '',
+      demmand: '',
+      rate_setup: '',
+      fundamental: '',
+      indikator: '',
     });
     setPdfFile(null);
   };
@@ -243,7 +243,7 @@ const Admin = () => {
               <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-card border-border">
                 <DialogHeader>
                   <DialogTitle className="text-gold">
-                    {editingBlog ? 'Edit Research Paper' : 'Create New Research Paper'}
+                    {editingBlog ? 'Edit Research Paper' : 'Update Blog'}
                   </DialogTitle>
                 </DialogHeader>
                 
@@ -300,32 +300,32 @@ const Admin = () => {
 
                   <div className="grid md:grid-cols-3 gap-4">
                     <div>
-                      <Label>Mean</Label>
+                      <Label>supply</Label>
                       <Input
-                        type="number"
+                        type="string"
                         step="any"
-                        value={formData.mean}
-                        onChange={(e) => setFormData({ ...formData, mean: e.target.value })}
+                        value={formData.supply}
+                        onChange={(e) => setFormData({ ...formData, supply: e.target.value })}
                         className="bg-input border-border"
                       />
                     </div>
                     <div>
-                      <Label>Median</Label>
+                      <Label>demmand</Label>
                       <Input
-                        type="number"
+                        type="string"
                         step="any"
-                        value={formData.median}
-                        onChange={(e) => setFormData({ ...formData, median: e.target.value })}
+                        value={formData.demmand}
+                        onChange={(e) => setFormData({ ...formData, demmand: e.target.value })}
                         className="bg-input border-border"
                       />
                     </div>
                     <div>
-                      <Label>Mode</Label>
+                      <Label>rate_setup</Label>
                       <Input
-                        type="number"
+                        type="string"
                         step="any"
-                        value={formData.mode}
-                        onChange={(e) => setFormData({ ...formData, mode: e.target.value })}
+                        value={formData.rate_setup}
+                        onChange={(e) => setFormData({ ...formData, rate_setup: e.target.value })}
                         className="bg-input border-border"
                       />
                     </div>
@@ -333,22 +333,22 @@ const Admin = () => {
 
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <Label>Variance</Label>
+                      <Label>fundamental</Label>
                       <Input
-                        type="number"
+                        type="string"
                         step="any"
-                        value={formData.variance}
-                        onChange={(e) => setFormData({ ...formData, variance: e.target.value })}
+                        value={formData.fundamental}
+                        onChange={(e) => setFormData({ ...formData, fundamental: e.target.value })}
                         className="bg-input border-border"
                       />
                     </div>
                     <div>
-                      <Label>Standard Deviation</Label>
+                      <Label>indikator</Label>
                       <Input
-                        type="number"
+                        type="string"
                         step="any"
-                        value={formData.stdev}
-                        onChange={(e) => setFormData({ ...formData, stdev: e.target.value })}
+                        value={formData.indikator}
+                        onChange={(e) => setFormData({ ...formData, indikator: e.target.value })}
                         className="bg-input border-border"
                       />
                     </div>
